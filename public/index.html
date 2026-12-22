@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pair a device</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <h1>Pair a device</h1>
+    <p class="muted">Generate a pairing code and send the link to the other device.</p>
+
+    <button id="createBtn" class="btn primary">Create pairing</button>
+
+    <div id="links" class="hidden">
+      <div class="card">
+        <h2>1. Send this link to the other device</h2>
+        <a id="pairLink" class="link" target="_blank" rel="noopener"></a>
+      </div>
+      <div class="card">
+        <h2>2. Your control panel (this device)</h2>
+        <a id="senderLink" class="link" target="_blank" rel="noopener"></a>
+      </div>
+      <p class="muted small">Code: <code id="pairCode"></code></p>
+    </div>
+  </main>
+
+  <script>
+    const createBtn = document.getElementById('createBtn');
+    const linksDiv = document.getElementById('links');
+    const pairLink = document.getElementById('pairLink');
+    const senderLink = document.getElementById('senderLink');
+    const pairCodeEl = document.getElementById('pairCode');
+
+    function randomCode() {
+      return Math.random().toString(36).slice(2, 8);
+    }
+
+    createBtn.addEventListener('click', () => {
+      const code = randomCode();
+      const base = window.location.origin;
+      pairLink.href = `${base}/pair.html?code=${code}`;
+      pairLink.textContent = pairLink.href;
+      senderLink.href = `${base}/sender.html?code=${code}`;
+      senderLink.textContent = senderLink.href;
+      pairCodeEl.textContent = code;
+      linksDiv.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

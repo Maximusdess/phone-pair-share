@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Viewer panel</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <h1>Viewer panel</h1>
+    <p class="muted">Code: <code id="pairCode"></code></p>
+
+    <button id="requestBtn" class="btn primary">Start viewing</button>
+    <button id="stopBtn" class="btn danger hidden">Stop</button>
+
+    <p id="status" class="status muted">Ready to start a session.</p>
+
+    <video id="remoteVideo" autoplay playsinline class="hidden"></video>
+  </main>
+
+  <script src="/js/sender.js"></script>
+</body>
+</html>

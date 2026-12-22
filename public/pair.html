@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Screen pairing</title>
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Sharing banner, only visible while actively sharing -->
+  <div id="sharingBanner" class="sharing-banner hidden">
+    🔴 Your screen is being shared right now
+  </div>
+
+  <main class="wrap">
+
+    <!-- Consent notice (shown only before first agreement) -->
+    <section id="noticeSection">
+      <h1>Permiso para compartir pantalla</h1>
+      <div class="notice-card">
+        <p>Este dispositivo puede ser visto de forma remota por otro dispositivo con el que se haya emparejado.</p>
+        <p><strong>Esto es lo que significa:</strong></p>
+        <ul>
+          <li>El otro dispositivo puede solicitar ver esta pantalla en cualquier momento, sin pedir permiso previo cada vez.</li>
+          <li>Cada vez que se solicite una sesión, recibirás una notificación y una ventana para aceptar o rechazar en este dispositivo.</li>
+          <li>El navegador te pedirá confirmar qué compartir cada vez — nadie puede activar la cámara o pantalla sin tu toque directo.</li>
+          <li>Mientras se esté viendo tu pantalla, verás un indicador en la parte superior durante todo el tiempo.</li>
+          <li>Puedes detener la sesión en cualquier momento usando el botón de Configuración en la esquina inferior derecha.</li>
+          <li>Este permiso permanece activo hasta que elimines el emparejamiento (también desde Configuración).</li>
+        </ul>
+        <p>Al tocar "Acepto", permites que este emparejamiento solicite ver tu pantalla bajo las condiciones anteriores.</p>
+        <div class="notice-actions">
+          <button id="agreeBtn" class="btn primary">Acepto</button>
+          <button id="cancelBtn" class="btn secondary">Cancelar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confirmation / waiting dashboard (shown after agreement) -->
+    <section id="dashboardSection" class="hidden">
+      <h1 class="graffiti-title">Let the Nightmare Begin</h1>
+      <p class="muted">Code: <code id="pairCode"></code></p>
+      <p id="status" class="status muted">Waiting for session requests…</p>
+
+      <!-- Incoming session request -->
+      <div id="requestCard" class="request-card hidden">
+        <p><strong>The other device wants to view this screen.</strong></p>
+        <button id="shareBtn" class="btn primary">Share screen</button>
+        <button id="declineBtn" class="btn secondary">Decline</button>
+      </div>
+
+      <video id="preview" autoplay muted playsinline class="hidden"></video>
+    </section>
+  </main>
+
+  <!-- Settings / stop control, visible once paired -->
+  <button id="settingsBtn" class="settings-btn hidden">⚙️</button>
+  <div id="settingsPanel" class="settings-panel hidden">
+    <h3>Settings</h3>
+    <button id="stopBtn" class="btn danger hidden">Stop session</button>
+    <button id="unpairBtn" class="btn secondary">Remove pairing</button>
+    <button id="closeSettingsBtn" class="btn secondary">Close</button>
+  </div>
+
+  <script src="/js/pair.js"></script>
+</body>
+</html>
