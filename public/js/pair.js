@@ -19,11 +19,16 @@ const agreeBtn = document.getElementById('agreeBtn');
 const cancelBtn = document.getElementById('cancelBtn');
 
 const STORAGE_KEY = 'screenPairCode';
+const storedCode = localStorage.getItem(STORAGE_KEY);
+
+// A code in the link always wins over whatever was saved before —
+// otherwise opening a brand-new pairing link on a device that was
+// already paired would silently keep using the old, stale code.
+let pairCode = urlCode || storedCode;
 
 let ws;
 let pc;
 let localStream;
-let pairCode = localStorage.getItem(STORAGE_KEY) || urlCode;
 
 const RTC_CONFIG = {
   iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
@@ -202,8 +207,12 @@ unpairBtn.addEventListener('click', () => {
   }
 });
 
-// --- Boot: if already paired (code saved), skip straight to dashboard ---
-if (pairCode && localStorage.getItem(STORAGE_KEY)) {
+// --- Boot logic ---
+// Only skip straight to the dashboard if this is the SAME pairing the
+// device already agreed to before. A different/new code in the link
+// means a new pairing, so the consent notice must be shown again.
+if (storedCode && (!urlCode || urlCode === storedCode)) {
+  pairCode = storedCode;
   showDashboard();
   connectSignaling();
 }
